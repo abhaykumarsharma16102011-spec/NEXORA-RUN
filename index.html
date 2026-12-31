@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="NEXORA RUN - Explore, Drive, Customize and Conquer">
+  <title>NEXORA RUN | 3D Open World</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    #loadingScreen,
+    #mainMenu {
+      background-image:
+        linear-gradient(90deg, rgba(3,8,20,.92), rgba(3,8,20,.48)),
+        url("./game-poster.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    #loadingScreen {
+      background-position: center;
+    }
+    #mainMenu {
+      background-position: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="loadingScreen">
+    <div class="loading-logo">NEXORA <span>RUN</span></div>
+    <div class="loading-bar"><div id="loadingProgress"></div></div>
+    <p id="loadingText">BUILDING YOUR WORLD...</p>
+  </div>
+
+  <div id="gameContainer"></div>
+
+  <div id="mainMenu" class="screen">
+    <div class="menu-content">
+      <div class="brand">NEXORA <span>RUN</span></div>
+      <p class="tagline">A WORLD OF YOUR OWN</p>
+      <div class="menu-buttons">
+        <button id="playBtn" class="primary-btn">PLAY GAME</button>
+        <button id="garageBtn">MY GARAGE</button>
+        <button id="characterBtn">CHARACTER</button>
+        <button id="settingsBtn">SETTINGS</button>
+      </div>
+      <p class="version">3D OPEN WORLD • MOBILE EDITION</p>
+    </div>
+  </div>
+
+  <div id="gameHUD" class="hidden">
+    <div class="topbar">
+      <div class="game-brand">NEXORA <span>RUN</span></div>
+      <div class="money">₹ <span id="moneyValue">1000</span></div>
+      <button id="pauseBtn" class="small-btn">Ⅱ</button>
+    </div>
+    <div class="mission-box">
+      <strong>FREE ROAM</strong>
+      <p id="missionText">Explore the world!</p>
+    </div>
+    <div class="speed-box">
+      <strong id="speedValue">0</strong>
+      <small>KM/H</small>
+    </div>
+    <div class="bottom-info">
+      <button id="enterVehicleBtn" class="action-btn">ENTER CAR</button>
+      <button id="changeCameraBtn" class="action-btn">CAMERA</button>
+      <button id="openGarageBtn" class="action-btn">GARAGE</button>
+    </div>
+    <div id="touchControls">
+      <div class="steering">
+        <button data-control="left">◀</button>
+        <button data-control="right">▶</button>
+      </div>
+      <div class="driving">
+        <button data-control="brake">BRAKE</button>
+        <button data-control="accelerate">GAS</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pauseMenu" class="screen hidden">
+    <div class="panel">
+      <h2>GAME PAUSED</h2>
+      <button id="resumeBtn" class="primary-btn">RESUME</button>
+      <button id="homeBtn">MAIN MENU</button>
+    </div>
+  </div>
+
+  <div id="garageMenu" class="screen hidden">
+    <div class="panel">
+      <h2>MY GARAGE</h2>
+      <p>Select your vehicle</p>
+      <div id="carList"></div>
+      <button id="closeGarageBtn" class="primary-btn">DONE</button>
+    </div>
+  </div>
+
+  <div id="characterMenu" class="screen hidden">
+    <div class="panel">
+      <h2>CHARACTER ROOM</h2>
+      <p>Choose your character style</p>
+      <button data-outfit="blue">BLUE OUTFIT</button>
+      <button data-outfit="black">BLACK OUTFIT</button>
+      <button data-outfit="red">RED OUTFIT</button>
+      <button id="closeCharacterBtn" class="primary-btn">DONE</button>
+    </div>
+  </div>
+
+  <div id="settingsMenu" class="screen hidden">
+    <div class="panel">
+      <h2>SETTINGS</h2>
+      <label>Graphics Quality
+        <select id="qualitySelect">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </label>
+      <label>Sound
+        <input type="checkbox" id="soundToggle" checked>
+      </label>
+      <button id="closeSettingsBtn" class="primary-btn">DONE</button>
+    </div>
+  </div>
+
+  <div id="notification"></div>
+
+  <script type="module" src="./game.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol === "https:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(error => console.log("Service worker:", error));
+      });
+    }
+  </script>
+</body>
+</html>
